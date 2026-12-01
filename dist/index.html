@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Entiende la IA generativa con ejemplos reales de imagen, audio y vídeo. Descubre sus prompts y los modelos que los crearon." name="description"/>
+  <title>
+   IA generativa — Imagen, audio y vídeo
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip-link" href="#contenido">
+   Saltar al contenido
+  </a>
+  <aside aria-label="Explorar IA generativa" class="sidebar">
+   <a aria-label="IA generativa, inicio" class="brand" href="#contenido">
+    IA
+    <span>
+     generativa
+    </span>
+   </a>
+   <div aria-label="Tipo de IA generativa" aria-orientation="vertical" class="format-tabs" role="tablist">
+    <button aria-controls="example-panel" aria-selected="true" class="format-tab" data-mode="imagen" id="tab-imagen" role="tab" type="button">
+     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+      <rect height="18" rx="2" width="18" x="3" y="3">
+      </rect>
+      <circle cx="8" cy="8" r="1.5">
+      </circle>
+      <path d="m4 18 5-6 4 4 3-3 5 5">
+      </path>
+     </svg>
+     <span>
+      Imagen
+     </span>
+    </button>
+    <button aria-controls="example-panel" aria-selected="false" class="format-tab" data-mode="audio" id="tab-audio" role="tab" tabindex="-1" type="button">
+     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+      <path d="M3 10v4m5-8v12m4-16v20m4-16v12m5-8v4">
+      </path>
+     </svg>
+     <span>
+      Audio
+     </span>
+    </button>
+    <button aria-controls="example-panel" aria-selected="false" class="format-tab" data-mode="video" id="tab-video" role="tab" tabindex="-1" type="button">
+     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+      <path d="m8 4 13 8-13 8Z">
+      </path>
+     </svg>
+     <span>
+      Vídeo
+     </span>
+    </button>
+   </div>
+   <nav aria-label="Aprender sobre IA" class="section-nav">
+    <a href="#que-es">
+     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+      <circle cx="12" cy="12" r="9">
+      </circle>
+      <path d="M12 11v6m0-10v.1">
+      </path>
+     </svg>
+     <span>
+      Qué es la IA
+      generativa
+     </span>
+    </a>
+    <a href="#modelos">
+     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+      <path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5">
+      </path>
+     </svg>
+     <span>
+      Modelos
+      utilizados
+     </span>
+    </a>
+   </nav>
+  </aside>
+  <main id="contenido" tabindex="-1">
+   <header class="page-heading">
+    <h1>
+     IA generativa, con ejemplos reales
+    </h1>
+    <p>
+     Describe una idea. Un modelo genera una imagen, una voz o un vídeo.
+    </p>
+   </header>
+   <section aria-labelledby="tab-imagen" class="example-grid" id="example-panel" role="tabpanel" tabindex="0">
+    <figure class="specimen">
+     <div class="specimen-media" id="specimen-media">
+      <img alt="Esfera coral con anillos concéntricos, generada con IA" height="1024" id="example-image" src="assets/plates/sphere.png" width="1024"/>
+      <audio aria-label="Narración generada con GPT Audio Mini" controls="" hidden="" id="example-audio" preload="none" src="assets/generated/voz-presencia-v2.wav">
+      </audio>
+      <video aria-label="Flor coral abriendo sus pétalos, vídeo generado con IA sin audio" controls="" hidden="" id="example-video" playsinline="" poster="assets/plates/flower.png" preload="none" src="assets/generated/demo.mp4">
+      </video>
+     </div>
+     <figcaption>
+      <img alt="" class="brand-icon" height="22" id="caption-logo" src="assets/brands/bytedance.svg" width="22"/>
+      <span id="specimen-caption">
+       Imagen · Seedream 5.0 Flash · ByteDance
+      </span>
+      <a aria-label="Ver Seedream 5.0 Flash en OpenRouter, abre otra pestaña" href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" id="model-link" rel="noopener noreferrer" target="_blank">
+       Ver modelo en OpenRouter
+      </a>
+     </figcaption>
+    </figure>
+    <div class="example-content">
+     <div class="sample-explanation">
+      <h2 id="sample-title">
+       Un ejemplo de imagen generada con IA.
+      </h2>
+      <p id="sample-description">
+       Es una esfera con anillos concéntricos y un acabado suave. Se creó a partir de una descripción en lenguaje natural (un prompt) usando el modelo Seedream 5.0 Flash de ByteDance.
+      </p>
+     </div>
+     <details class="prompt-disclosure" id="prompt-disclosure">
+      <summary>
+       <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+        <path d="m5 9 7 7 7-7">
+        </path>
+       </svg>
+       Ver el prompt
+      </summary>
+      <div class="prompt-content">
+       <p id="prompt-text">
+        Esfera escultórica coral con anillos concéntricos sobre fondo ciruela oscuro. Luz lateral cálida, textura suave y composición central. Sin texto.
+       </p>
+       <button class="text-button" id="copy-prompt" type="button">
+        <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+         <rect height="13" rx="2" width="12" x="8" y="8">
+         </rect>
+         <path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4">
+         </path>
+        </svg>
+        Copiar prompt
+       </button>
+       <p class="feedback" id="copy-feedback" role="status">
+       </p>
+      </div>
+     </details>
+     <button class="image-switch" id="change-image" type="button">
+      <img alt="" height="72" id="next-image" src="assets/generated/landscape.jpg" width="96"/>
+      <span id="change-image-label">
+       Ver el paisaje
+      </span>
+     </button>
+     <div class="example-extra" hidden="" id="example-extra">
+      <details id="audio-transcript">
+       <summary>
+        Leer la transcripción
+       </summary>
+       <p>
+        Claro, vamos juntos. Imagina esto: una idea nace en la mente, se transforma en imagen, incluso en sonido, y luego se mueve. La inteligencia artificial generativa nos permite expandir esas formas de crear, abriendo puertas a nuevas posibilidades visuales y auditivas. Es un viaje que te invita a explorar.
+       </p>
+      </details>
+     </div>
+     <p class="feedback" id="media-feedback" role="status">
+     </p>
+    </div>
+   </section>
+   <p class="saved-note">
+    Ejemplos guardados · Acceso mediante OpenRouter
+   </p>
+   <!-- Conceptos básicos: el contenido se mantiene en HTML para facilitar su exposición. -->
+   <section aria-labelledby="concept-title" class="learning-section" id="que-es">
+    <h2 id="concept-title">
+     Una instrucción, un modelo, un resultado
+    </h2>
+    <div class="explanation-columns">
+     <p class="section-intro">
+      La IA generativa es un tipo de inteligencia artificial que crea contenido nuevo a partir de patrones aprendidos durante su entrenamiento. Aquí exploramos tres formas de usarla.
+     </p>
+     <p>
+      El
+      <strong>
+       prompt
+      </strong>
+      es la instrucción que le das: puede describir una escena, pedir una narración o indicar cómo debe moverse una cámara. El
+      <strong>
+       modelo
+      </strong>
+      interpreta esa instrucción y produce un resultado, que conviene revisar y ajustar.
+     </p>
+    </div>
+    <ol class="process-list">
+     <li>
+      <h3>
+       Describe lo que imaginas
+      </h3>
+      <p>
+       Define el sujeto, el contexto y los detalles. «Una flor coral sobre un fondo violeta» es un punto de partida.
+      </p>
+     </li>
+     <li>
+      <h3>
+       Elige el formato y el modelo
+      </h3>
+      <p>
+       Crear una imagen, sintetizar una voz y generar un vídeo son tareas distintas. Cada modelo tiene capacidades y límites propios.
+      </p>
+     </li>
+     <li>
+      <h3>
+       Revisa y mejora
+      </h3>
+      <p>
+       Comprueba el resultado. Puedes precisar el prompt, comparar nuevas versiones y elegir qué conservar.
+      </p>
+     </li>
+    </ol>
+   </section>
+   <section aria-labelledby="types-title" class="learning-section" id="tipos">
+    <h2 id="types-title">
+     Tres formas de crear
+    </h2>
+    <p class="section-intro">
+     Los ejemplos de esta página muestran qué cambia cuando una idea se convierte en imagen, voz o movimiento.
+    </p>
+    <div class="format-explanations">
+     <article>
+      <h3>
+       <img alt="" class="brand-icon" height="28" src="assets/brands/bytedance.svg" width="28"/>
+       Imagen
+      </h3>
+      <div>
+       <p>
+        Un modelo construye una composición visual a partir de una descripción. El sujeto, la iluminación y el estilo ayudan a orientar el resultado.
+       </p>
+       <p class="example-use">
+        En este ejemplo: una esfera coral y un paisaje imaginario, creados con Seedream 5.0 Flash.
+       </p>
+       <a aria-label="Ver Seedream 5.0 Flash en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" rel="noopener noreferrer" target="_blank">
+        Seedream 5.0 Flash en OpenRouter
+       </a>
+       <button class="text-button" data-example="imagen" data-image-index="1" type="button">
+        Ver el paisaje y su prompt
+        <span aria-hidden="true">
+         →
+        </span>
+       </button>
+      </div>
+     </article>
+     <article>
+      <h3>
+       <img alt="" class="brand-icon" height="28" src="assets/brands/openai.svg" width="28"/>
+       Audio
+      </h3>
+      <div>
+       <p>
+        La generación de audio puede crear voz, música o sonidos. Nuestro ejemplo utiliza una voz sintética; no demuestra generación de música.
+       </p>
+       <p class="example-use">
+        En este ejemplo: una narración en español creada con GPT Audio Mini. El modelo reformuló el texto solicitado.
+       </p>
+       <a aria-label="Ver GPT Audio Mini en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/openai/gpt-audio-mini" rel="noopener noreferrer" target="_blank">
+        GPT Audio Mini en OpenRouter
+       </a>
+       <button class="text-button" data-example="audio" type="button">
+        Escuchar y leer la transcripción
+        <span aria-hidden="true">
+         →
+        </span>
+       </button>
+      </div>
+     </article>
+     <article>
+      <h3>
+       <img alt="" class="brand-icon" height="28" src="assets/brands/grok.svg" width="28"/>
+       Vídeo
+      </h3>
+      <div>
+       <p>
+        Un modelo genera una secuencia de imágenes. El prompt puede describir la acción, el encuadre y el movimiento de cámara.
+       </p>
+       <p class="example-use">
+        En este ejemplo: una flor que abre sus pétalos, creada con Grok Imagine Video 1.5 Lite. Dura cinco segundos y no tiene audio.
+       </p>
+       <a aria-label="Ver Grok Imagine Video 1.5 Lite en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite" rel="noopener noreferrer" target="_blank">
+        Grok Imagine Video 1.5 Lite en OpenRouter
+       </a>
+       <button class="text-button" data-example="video" type="button">
+        Reproducir el vídeo
+        <span aria-hidden="true">
+         →
+        </span>
+       </button>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section aria-labelledby="models-title" class="learning-section" id="modelos">
+    <h2 id="models-title">
+     Los modelos detrás de los ejemplos
+    </h2>
+    <p class="section-intro">
+     Estos son los modelos que se utilizaron para producir los recursos que acabas de explorar.
+    </p>
+    <div class="model-list">
+     <article>
+      <img alt="" class="brand-icon" height="40" src="assets/brands/bytedance.svg" width="40"/>
+      <div>
+       <h3>
+        Seedream 5.0 Flash
+       </h3>
+       <p>
+        ByteDance · Imagen
+       </p>
+       <p>
+        Generó la esfera coral y el paisaje a partir de sus respectivos prompts.
+       </p>
+      </div>
+      <a href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" rel="noopener noreferrer" target="_blank">
+       Ver modelo
+       <span class="sr-only">
+        Seedream 5.0 Flash, abre otra pestaña
+       </span>
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </article>
+     <article>
+      <img alt="" class="brand-icon" height="40" src="assets/brands/openai.svg" width="40"/>
+      <div>
+       <h3>
+        GPT Audio Mini
+       </h3>
+       <p>
+        OpenAI · Audio
+       </p>
+       <p>
+        Generó la narración. Su volumen se ajustó después con procesamiento local de audio.
+       </p>
+      </div>
+      <a href="https://openrouter.ai/openai/gpt-audio-mini" rel="noopener noreferrer" target="_blank">
+       Ver modelo
+       <span class="sr-only">
+        GPT Audio Mini, abre otra pestaña
+       </span>
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </article>
+     <article>
+      <img alt="" class="brand-icon" height="40" src="assets/brands/grok.svg" width="40"/>
+      <div>
+       <h3>
+        Grok Imagine Video 1.5 Lite
+       </h3>
+       <p>
+        Grok · Vídeo
+       </p>
+       <p>
+        Generó el clip de la flor en movimiento, a una resolución de 720p.
+       </p>
+      </div>
+      <a href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite" rel="noopener noreferrer" target="_blank">
+       Ver modelo
+       <span class="sr-only">
+        Grok Imagine Video 1.5 Lite, abre otra pestaña
+       </span>
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </article>
+    </div>
+    <aside class="platform-note">
+     <img alt="" class="brand-icon" height="32" src="assets/brands/openrouter.svg" width="32"/>
+     <div>
+      <h3>
+       ¿Y qué papel tiene OpenRouter?
+      </h3>
+      <p>
+       Se utilizó como plataforma para acceder a los modelos. Los modelos son los que generaron el contenido. Esta página reproduce los ejemplos guardados; no genera recursos nuevos al visitarla.
+      </p>
+      <a href="https://openrouter.ai/docs/overview" rel="noopener noreferrer" target="_blank">
+       Conocer OpenRouter
+       <span class="sr-only">
+        , abre otra pestaña
+       </span>
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </div>
+    </aside>
+   </section>
+   <section aria-labelledby="responsible-title" class="learning-section" id="criterio">
+    <h2 id="responsible-title">
+     Crear también es decidir
+    </h2>
+    <p class="section-intro">
+     Una salida convincente puede contener errores. La revisión humana forma parte del proceso.
+    </p>
+    <ul class="responsibility-list">
+     <li>
+      <h3>
+       Explica su origen
+      </h3>
+      <p>
+       Identifica el contenido generado con IA para que quien lo vea sepa cómo se creó.
+      </p>
+     </li>
+     <li>
+      <h3>
+       Respeta a las personas
+      </h3>
+      <p>
+       Pide consentimiento antes de utilizar la imagen o imitar la voz de alguien.
+      </p>
+     </li>
+     <li>
+      <h3>
+       Comprueba antes de compartir
+      </h3>
+      <p>
+       Revisa errores, sesgos, licencias y condiciones de uso del contenido y las herramientas.
+      </p>
+     </li>
+    </ul>
+   </section>
+   <footer class="site-footer">
+    <p>
+     Una introducción a la creación de imágenes, audio y vídeo con IA.
+    </p>
+    <p>
+     Logos de sus respectivas marcas. Iconos de marca de
+     <a href="https://github.com/lobehub/lobe-icons" rel="noopener noreferrer" target="_blank">
+      LobeHub Icons
+     </a>
+     . Su presencia identifica las herramientas utilizadas.
+    </p>
+    <a href="#contenido">
+     Volver a los ejemplos ↑
+    </a>
+   </footer>
+  </main>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
