@@ -40,3 +40,13 @@ El JavaScript está comentado en cinco bloques. La función principal es `cambia
 - Formato landing page, Flexbox, Grid y diseño responsive.
 
 Los ejemplos son locales: visitar la página no consume saldo de OpenRouter. Las imágenes usan Seedream 5.0 Flash; la narración, GPT Audio Mini; el vídeo, Grok Imagine Video 1.5 Lite. Los SVG de marca proceden de LobeHub Icons y conservan su licencia en `dist/assets/brands/`.
+
+## Iconos de la interfaz
+
+Los iconos están separados en `dist/assets/icons/`. El HTML los carga con etiquetas cortas, por ejemplo:
+
+```html
+<img class="icon" src="assets/icons/copiar.svg" alt="" width="26" height="26">
+```
+
+Cada archivo usa figuras SVG sencillas, como rectángulos, círculos y líneas. Los logos de las empresas se guardan por separado en `dist/assets/brands/`.

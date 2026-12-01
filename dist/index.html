@@ -20,34 +20,21 @@
      generativa
     </span>
    </a>
-   <div aria-label="Tipo de IA generativa" aria-orientation="vertical" class="format-tabs" role="tablist">
-    <button aria-controls="example-panel" aria-selected="true" class="format-tab" data-mode="imagen" id="tab-imagen" role="tab" type="button">
-     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-      <rect height="18" rx="2" width="18" x="3" y="3">
-      </rect>
-      <circle cx="8" cy="8" r="1.5">
-      </circle>
-      <path d="m4 18 5-6 4 4 3-3 5 5">
-      </path>
-     </svg>
+   <div aria-label="Tipo de IA generativa" class="format-tabs">
+    <button aria-pressed="true" class="format-tab" data-mode="imagen" type="button">
+     <img alt="" class="icon" height="26" src="assets/icons/imagen.svg" width="26"/>
      <span>
       Imagen
      </span>
     </button>
-    <button aria-controls="example-panel" aria-selected="false" class="format-tab" data-mode="audio" id="tab-audio" role="tab" tabindex="-1" type="button">
-     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-      <path d="M3 10v4m5-8v12m4-16v20m4-16v12m5-8v4">
-      </path>
-     </svg>
+    <button aria-pressed="false" class="format-tab" data-mode="audio" type="button">
+     <img alt="" class="icon" height="26" src="assets/icons/audio.svg" width="26"/>
      <span>
       Audio
      </span>
     </button>
-    <button aria-controls="example-panel" aria-selected="false" class="format-tab" data-mode="video" id="tab-video" role="tab" tabindex="-1" type="button">
-     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-      <path d="m8 4 13 8-13 8Z">
-      </path>
-     </svg>
+    <button aria-pressed="false" class="format-tab" data-mode="video" type="button">
+     <img alt="" class="icon" height="26" src="assets/icons/video.svg" width="26"/>
      <span>
       Vídeo
      </span>
@@ -55,22 +42,14 @@
    </div>
    <nav aria-label="Aprender sobre IA" class="section-nav">
     <a href="#que-es">
-     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-      <circle cx="12" cy="12" r="9">
-      </circle>
-      <path d="M12 11v6m0-10v.1">
-      </path>
-     </svg>
+     <img alt="" class="icon" height="26" src="assets/icons/informacion.svg" width="26"/>
      <span>
       Qué es la IA
       generativa
      </span>
     </a>
     <a href="#modelos">
-     <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-      <path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5">
-      </path>
-     </svg>
+     <img alt="" class="icon" height="26" src="assets/icons/modelos.svg" width="26"/>
      <span>
       Modelos
       utilizados
@@ -87,7 +66,7 @@
      Describe una idea. Un modelo genera una imagen, una voz o un vídeo.
     </p>
    </header>
-   <section aria-labelledby="tab-imagen" class="example-grid" id="example-panel" role="tabpanel" tabindex="0">
+   <section aria-label="Ejemplo seleccionado" class="example-grid" id="example-panel">
     <figure class="specimen">
      <div class="specimen-media" id="specimen-media">
       <img alt="Esfera coral con anillos concéntricos, generada con IA" height="1024" id="example-image" src="assets/plates/sphere.png" width="1024"/>
@@ -101,7 +80,7 @@
       <span id="specimen-caption">
        Imagen · Seedream 5.0 Flash · ByteDance
       </span>
-      <a aria-label="Ver Seedream 5.0 Flash en OpenRouter, abre otra pestaña" href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" id="model-link" rel="noopener noreferrer" target="_blank">
+      <a href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" id="model-link" rel="noopener noreferrer" target="_blank">
        Ver modelo en OpenRouter
       </a>
      </figcaption>
@@ -117,10 +96,7 @@
      </div>
      <details class="prompt-disclosure" id="prompt-disclosure">
       <summary>
-       <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-        <path d="m5 9 7 7 7-7">
-        </path>
-       </svg>
+       <img alt="" class="icon" height="26" src="assets/icons/desplegar.svg" width="26"/>
        Ver el prompt
       </summary>
       <div class="prompt-content">
@@ -128,12 +104,7 @@
         Esfera escultórica coral con anillos concéntricos sobre fondo ciruela oscuro. Luz lateral cálida, textura suave y composición central. Sin texto.
        </p>
        <button class="text-button" id="copy-prompt" type="button">
-        <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-         <rect height="13" rx="2" width="12" x="8" y="8">
-         </rect>
-         <path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4">
-         </path>
-        </svg>
+        <img alt="" class="icon" height="26" src="assets/icons/copiar.svg" width="26"/>
         Copiar prompt
        </button>
        <p class="feedback" id="copy-feedback" role="status">
@@ -156,8 +127,6 @@
        </p>
       </details>
      </div>
-     <p class="feedback" id="media-feedback" role="status">
-     </p>
     </div>
    </section>
    <p class="saved-note">
@@ -234,7 +203,7 @@
        <a aria-label="Ver Seedream 5.0 Flash en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/bytedance-seed/seedream-5-0-flash" rel="noopener noreferrer" target="_blank">
         Seedream 5.0 Flash en OpenRouter
        </a>
-       <button class="text-button" data-example="imagen" data-image-index="1" type="button">
+       <button class="text-button" data-image-index="1" data-mode="imagen" type="button">
         Ver el paisaje y su prompt
         <span aria-hidden="true">
          →
@@ -257,7 +226,7 @@
        <a aria-label="Ver GPT Audio Mini en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/openai/gpt-audio-mini" rel="noopener noreferrer" target="_blank">
         GPT Audio Mini en OpenRouter
        </a>
-       <button class="text-button" data-example="audio" type="button">
+       <button class="text-button" data-mode="audio" type="button">
         Escuchar y leer la transcripción
         <span aria-hidden="true">
          →
@@ -280,7 +249,7 @@
        <a aria-label="Ver Grok Imagine Video 1.5 Lite en OpenRouter, abre otra pestaña" class="model-reference" href="https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite" rel="noopener noreferrer" target="_blank">
         Grok Imagine Video 1.5 Lite en OpenRouter
        </a>
-       <button class="text-button" data-example="video" type="button">
+       <button class="text-button" data-mode="video" type="button">
         Reproducir el vídeo
         <span aria-hidden="true">
          →

@@ -31,3 +31,14 @@
 !/dist/assets/fonts/encode-sans-semi-expanded-600-latin.woff2
 !/dist/assets/fonts/encode-sans-semi-expanded-700-latin.woff2
 !/dist/assets/fonts/OFL.txt
+
+# Iconos externos utilizados por el HTML.
+!/dist/assets/icons/
+/dist/assets/icons/*
+!/dist/assets/icons/imagen.svg
+!/dist/assets/icons/audio.svg
+!/dist/assets/icons/video.svg
+!/dist/assets/icons/informacion.svg
+!/dist/assets/icons/modelos.svg
+!/dist/assets/icons/desplegar.svg
+!/dist/assets/icons/copiar.svg

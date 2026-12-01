@@ -43,54 +43,41 @@ const formatos = {
 };
 
 // 2. Referencias a los elementos que cambia JavaScript.
-const pestañas = document.querySelectorAll('[data-mode]');
-const panel = document.getElementById('example-panel');
-const vista = document.getElementById('specimen-media');
-const contenidoExtra = document.getElementById('example-extra');
-const aviso = document.getElementById('media-feedback');
-const detallePrompt = document.getElementById('prompt-disclosure');
-const textoPrompt = document.getElementById('prompt-text');
-const avisoCopia = document.getElementById('copy-feedback');
 const imagenVista = document.getElementById('example-image');
 const audioVista = document.getElementById('example-audio');
 const videoVista = document.getElementById('example-video');
 const botonImagen = document.getElementById('change-image');
+const textoPrompt = document.getElementById('prompt-text');
+const avisoCopia = document.getElementById('copy-feedback');
 let imagenActual = 0;
 
-// 3. Actualizar el texto y mostrar solo el recurso del formato seleccionado.
-function cambiarFormato(formato, indiceImagen = 0, reproducir = false) {
+// 3. Mostrar el formato elegido: textos, créditos y solo su recurso.
+function cambiarFormato(formato, indiceImagen = 0) {
   const datos = formatos[formato];
   const ejemplo = formato === 'imagen' ? imagenes[indiceImagen] : datos;
 
-  // Detener la reproducción antes de cambiar de formato.
-  vista.querySelectorAll('audio, video').forEach(function (medio) {
-    medio.pause();
+  // Detener la reproducción antes de ocultar el reproductor.
+  audioVista.pause();
+  videoVista.pause();
+
+  document.querySelectorAll('.format-tab').forEach(function (pestaña) {
+    pestaña.setAttribute('aria-pressed', pestaña.dataset.mode === formato);
   });
 
-  pestañas.forEach(function (pestaña) {
-    const activa = pestaña.dataset.mode === formato;
-    pestaña.setAttribute('aria-selected', activa);
-    pestaña.tabIndex = activa ? 0 : -1;
-  });
-
-  panel.setAttribute('aria-labelledby', 'tab-' + formato);
   document.getElementById('sample-title').textContent = ejemplo.titulo;
   document.getElementById('sample-description').textContent = ejemplo.explicacion;
   document.getElementById('specimen-caption').textContent = datos.credito;
   document.getElementById('caption-logo').src = datos.logo;
   document.getElementById('model-link').href = datos.enlace;
-  document.getElementById('model-link').setAttribute('aria-label', datos.credito + ' en OpenRouter, abre otra pestaña');
   textoPrompt.textContent = ejemplo.prompt;
-  detallePrompt.open = false;
   avisoCopia.textContent = '';
-  aviso.textContent = '';
-  contenidoExtra.hidden = formato !== 'audio';
-  document.getElementById('audio-transcript').open = false;
+
   imagenVista.hidden = formato !== 'imagen';
-  audioVista.hidden = formato !== 'audio';
-  videoVista.hidden = formato !== 'video';
   botonImagen.hidden = formato !== 'imagen';
-  vista.classList.toggle('audio-media', formato === 'audio');
+  audioVista.hidden = formato !== 'audio';
+  document.getElementById('example-extra').hidden = formato !== 'audio';
+  videoVista.hidden = formato !== 'video';
+  document.getElementById('specimen-media').classList.toggle('audio-media', formato === 'audio');
 
   if (formato === 'imagen') {
     imagenActual = indiceImagen;
@@ -99,57 +86,22 @@ function cambiarFormato(formato, indiceImagen = 0, reproducir = false) {
     document.getElementById('next-image').src = imagenes[1 - indiceImagen].archivo;
     document.getElementById('change-image-label').textContent = indiceImagen === 0 ? 'Ver el paisaje' : 'Ver la esfera';
   }
-
-  const recurso = formato === 'audio' ? audioVista : videoVista;
-
-  if (reproducir && formato !== 'imagen') {
-    recurso.play().catch(function () {
-      aviso.textContent = 'Pulsa reproducir en el control del navegador para iniciar la muestra.';
-    });
-  }
 }
 
-// 4. Eventos: cambiar de pestaña con clic o con las flechas del teclado.
-pestañas.forEach(function (pestaña, indice) {
-  pestaña.addEventListener('click', function () {
-    cambiarFormato(pestaña.dataset.mode);
-    document.getElementById('contenido').scrollIntoView();
-  });
-
-  pestaña.addEventListener('keydown', function (evento) {
-    const teclas = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
-    if (!teclas.includes(evento.key)) return;
-    evento.preventDefault();
-
-    let siguiente = indice;
-    if (evento.key === 'Home') siguiente = 0;
-    else if (evento.key === 'End') siguiente = pestañas.length - 1;
-    else if (evento.key === 'ArrowRight' || evento.key === 'ArrowDown') siguiente++;
-    else siguiente--;
-
-    siguiente = (siguiente + pestañas.length) % pestañas.length;
-    cambiarFormato(pestañas[siguiente].dataset.mode);
-    pestañas[siguiente].focus();
-  });
-});
-
-// Los botones de las secciones llevan el ejemplo elegido a la vista principal.
-document.querySelectorAll('[data-example]').forEach(function (boton) {
+// 4. Eventos: las pestañas del menú y los botones de las secciones usan data-mode.
+document.querySelectorAll('[data-mode]').forEach(function (boton) {
   boton.addEventListener('click', function () {
-    const formato = boton.dataset.example;
-    const indice = Number(boton.dataset.imageIndex) || 0;
-    cambiarFormato(formato, indice, formato !== 'imagen');
+    cambiarFormato(boton.dataset.mode, Number(boton.dataset.imageIndex) || 0);
     document.getElementById('contenido').scrollIntoView();
-    panel.focus({ preventScroll: true });
   });
 });
 
-// En Imagen, alternar entre dos ejemplos generados con el mismo modelo.
+// En Imagen, alternar entre los dos ejemplos.
 botonImagen.addEventListener('click', function () {
   cambiarFormato('imagen', 1 - imagenActual);
 });
 
-// 5. Copiar el prompt y mostrar si la operación ha funcionado.
+// 5. Copiar el prompt y avisar si ha funcionado.
 document.getElementById('copy-prompt').addEventListener('click', async function () {
   try {
     await navigator.clipboard.writeText(textoPrompt.textContent);
@@ -158,17 +110,3 @@ document.getElementById('copy-prompt').addEventListener('click', async function 
     avisoCopia.textContent = 'Selecciona el texto del prompt y cópialo manualmente.';
   }
 });
-
-document.addEventListener('error', function (evento) {
-  if (evento.target instanceof HTMLMediaElement) {
-    aviso.textContent = 'No se pudo cargar la muestra. Recarga la página y vuelve a intentarlo.';
-  }
-}, true);
-
-// La orientación accesible de las pestañas sigue el cambio de diseño responsive.
-const pantallaMovil = window.matchMedia('(max-width: 760px)');
-function orientarPestañas() {
-  document.querySelector('.format-tabs').setAttribute('aria-orientation', pantallaMovil.matches ? 'horizontal' : 'vertical');
-}
-orientarPestañas();
-pantallaMovil.addEventListener('change', orientarPestañas);
