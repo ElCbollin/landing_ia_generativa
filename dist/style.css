@@ -96,6 +96,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   padding: 36px 20px;
   background: var(--rail);
 }
+.brand span { display: block; }
 .brand { display: block; margin-left: 12px; font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
 .format-tabs { display: flex; flex-direction: column; gap: 4px; margin-top: 36px; }
 .format-tab {
@@ -128,7 +129,9 @@ main:focus { outline: none; }
 .specimen-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .specimen-media > audio { width: 88%; }
 .specimen-media > video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--rail); }
-.specimen figcaption { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 13px 20px; font-size: 15px; line-height: 1.5; }
+.specimen-media.audio-media { background: var(--surface); }
+.specimen figcaption { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-height: 52px; padding: 13px 20px; font-size: 15px; line-height: 1.5; }
+.specimen figcaption a { flex-basis: 100%; margin-left: 32px; font-size: 13px; text-decoration: underline; }
 .example-content { min-width: 0; padding-top: 3px; }
 .sample-explanation h2 { font-size: clamp(20px, 1.7vw, 25px); font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
 .sample-explanation > p { margin-top: 12px; color: #d0d0d0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; letter-spacing: -.025em; }
@@ -155,8 +158,13 @@ main:focus { outline: none; }
 .text-button { display: flex; align-items: center; gap: 9px; margin-top: 16px; padding: 6px 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 5px; font-size: 15px; text-align: left; }
 .text-button .icon { width: 18px; height: 18px; }
 .text-button:hover, .model-list a:hover, .platform-note a:hover, .site-footer a:hover { color: white; text-decoration-thickness: 2px; }
+.model-reference:hover, .specimen figcaption a:hover { text-decoration-thickness: 2px; }
 .feedback { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .feedback:empty { display: none; }
+.image-switch { display: flex; align-items: center; gap: 18px; width: 100%; padding: 12px; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-align: left; }
+.image-switch:hover { background: #303030; }
+.image-switch img { display: block; width: 96px; height: 72px; border-radius: 8px; object-fit: cover; }
+.image-switch span { font-weight: 600; }
 
 /* Reproductores nativos: no hay que programar su volumen ni su barra de progreso. */
 .example-extra { margin-top: 20px; color: var(--muted); font-size: 16px; }
@@ -179,9 +187,10 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 600; }
 .process-list p, .responsibility-list p { margin-top: 12px; color: var(--muted); }
 .format-explanations { margin-top: 32px; }
 .format-explanations article { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
-.format-explanations h3 { font-size: 27px; }
+.format-explanations h3 { display: flex; align-items: center; gap: 12px; font-size: 27px; }
 .format-explanations p { max-width: 68ch; color: var(--muted); }
 .format-explanations .example-use { margin-top: 14px; color: var(--ink); }
+.model-reference { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: underline; }
 .model-list { margin-top: 30px; }
 .model-list article { display: flex; gap: 24px; align-items: flex-start; padding: 28px 0; border-top: 1px solid var(--line); }
 .model-list article > div { flex: 1; min-width: 0; }
@@ -226,17 +235,17 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 600; }
   .sidebar { position: sticky; top: 0; width: 100%; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
   .brand { margin: 0; width: max-content; font-size: 20px; line-height: 1.1; }
   .format-tabs { flex-direction: row; gap: 8px; margin-top: 14px; }
-  .format-tab { justify-content: center; gap: 8px; min-height: 44px; padding: 10px 12px; font-size: 15px; }
-  .format-tab .icon { width: 20px; height: 20px; }
+  .format-tab { flex: 1; min-width: 0; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 8px; font-size: 14px; }
+  .format-tab .icon { width: 18px; height: 18px; }
   .section-nav { position: absolute; top: 20px; right: 20px; display: flex; gap: 16px; margin: 0; padding: 0; border: 0; }
-  .section-nav a { padding: 0; min-height: 28px; font-size: 12px; }
-  .section-nav a .icon, .section-nav br { display: none; }
+  .section-nav a { max-width: 78px; padding: 0; min-height: 28px; font-size: 12px; }
+  .section-nav a .icon { display: none; }
   .section-nav a:first-child { max-width: 76px; }
   main { margin-left: 0; padding: 30px 20px 36px; }
   .page-heading h1 { font-size: clamp(30px, 7.7vw, 42px); }
   .page-heading > p { margin-top: 14px; font-size: 18px; }
   .example-grid { grid-template-columns: 1fr; gap: 26px; margin-top: 28px; }
-  .specimen figcaption { gap: 8px; padding: 13px 15px; font-size: 13px; }
+  .specimen figcaption { gap: 6px 8px; padding: 13px 15px; font-size: 13px; }
   .specimen-media { aspect-ratio: 1.12; }
   .sample-explanation h2 { font-size: 23px; }
   .sample-explanation > p { font-size: 17px; line-height: 1.6; }
@@ -259,22 +268,3 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 600; }
   html { scroll-behavior: auto; }
   .specimen-media > img, .specimen-media > audio, .specimen-media > video { animation: none; }
 }
-@media (max-width: 760px) {
-  .section-nav a { max-width: 78px; }
-  .format-tab { flex: 1; min-width: 0; gap: 6px; padding: 10px 8px; font-size: 14px; }
-  .format-tab .icon { width: 18px; height: 18px; }
-}
-
-/* El nombre general y el selector pertenecen a la sección que se está mostrando. */
-.brand span { display: block; }
-.specimen-media.audio-media { background: var(--surface); }
-.image-switch { display: flex; align-items: center; gap: 18px; width: 100%; padding: 12px; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-align: left; }
-.image-switch:hover { background: #303030; }
-.image-switch img { display: block; width: 96px; height: 72px; border-radius: 8px; object-fit: cover; }
-.image-switch span { font-weight: 600; }
-/* La atribución acompaña a cada formato y al ejemplo que está seleccionado. */
-.specimen figcaption { flex-wrap: wrap; row-gap: 6px; }
-.specimen figcaption a { flex-basis: 100%; margin-left: 32px; font-size: 13px; text-decoration: underline; }
-.format-explanations h3 { display: flex; align-items: center; gap: 12px; }
-.model-reference { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: underline; }
-.model-reference:hover, .specimen figcaption a:hover { text-decoration-thickness: 2px; }
